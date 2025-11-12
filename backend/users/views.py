@@ -3,6 +3,8 @@ from rest_framework import generics, permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
+from django_ratelimit.decorators import ratelimit
+from django.utils.decorators import method_decorator
 
 from .models import User
 from .serializers import RegisterSerializer, UserSerializer
@@ -16,6 +18,7 @@ class RegisterView(generics.CreateAPIView):
 
 
 # Login and return JWT tokens
+@method_decorator(ratelimit(key='ip', rate='5/m', method='POST'), name='dispatch')
 class LoginView(APIView):
     permission_classes = [permissions.AllowAny]
 

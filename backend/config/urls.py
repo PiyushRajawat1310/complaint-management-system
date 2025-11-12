@@ -24,5 +24,6 @@ urlpatterns = [
     path("api/users/", include("users.urls")),
     path("api/", include("complaints.urls")),    # complaints endpoints under /api/complaints/
     path("api/ai/", include("ai_module.urls")),
+    path("api/reports/", include("reports.urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 

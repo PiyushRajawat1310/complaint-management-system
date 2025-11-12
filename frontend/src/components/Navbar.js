@@ -11,9 +11,11 @@ export default function Navbar() {
     navigate("/login");
   };
 
+  const isAdmin = role === "super_admin" || role === "dept_admin";
+  
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-3">
-      <Link className="navbar-brand" to={role === "admin" ? "/admin" : "/dashboard"}>
+      <Link className="navbar-brand" to={isAdmin ? "/admin" : "/dashboard"}>
         Complaint Portal
       </Link>
 
@@ -22,17 +24,29 @@ export default function Navbar() {
           {role === "student" && (
             <>
               <li className="nav-item">
-                <Link className="nav-link" to="/dashboard">Dashboard</Link>
+                <Link className="nav-link" to="/dashboard">My Complaints</Link>
               </li>
               <li className="nav-item">
                 <Link className="nav-link" to="/complaint">Submit Complaint</Link>
               </li>
             </>
           )}
-          {role === "admin" && (
-            <li className="nav-item">
-              <Link className="nav-link" to="/admin">Admin Panel</Link>
-            </li>
+          {isAdmin && (
+            <>
+              <li className="nav-item">
+                <Link className="nav-link" to="/admin">
+                  {role === "dept_admin" ? "Department Panel" : "Admin Panel"}
+                </Link>
+              </li>
+              {role === "super_admin" && (
+                <li className="nav-item">
+                  <Link className="nav-link" to="/analytics">Analytics</Link>
+                </li>
+              )}
+              <li className="nav-item">
+                <Link className="nav-link" to="/staff-panel">Staff Panel</Link>
+              </li>
+            </>
           )}
         </ul>
 

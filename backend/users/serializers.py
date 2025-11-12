@@ -6,18 +6,21 @@ class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(
         write_only=True,
         required=True,
-        validators=[validate_password]
+        validators=[validate_password],
     )
 
     class Meta:
         model = User
         fields = ("id", "username", "email", "password", "role")
+        extra_kwargs = {
+            "role": {"read_only": True},  # prevent role escalation on public registration
+        }
 
     def create(self, validated_data):
         user = User(
             username=validated_data["username"],
             email=validated_data.get("email", ""),
-            role=validated_data.get("role", "student")
+            role="student",  # force student role on self-registration
         )
         user.set_password(validated_data["password"])
         user.save()
@@ -27,4 +30,3 @@ class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ("id", "username", "email", "role")
-

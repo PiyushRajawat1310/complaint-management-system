@@ -1,3 +1,2 @@
 from django.db import models
-
-# Create your models here.
+# No models needed yet for reports; using aggregate queries over complaints.
